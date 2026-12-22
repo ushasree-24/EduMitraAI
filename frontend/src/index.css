@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  select,
+  input,
+  textarea,
+  [contenteditable] {
+    @apply text-ink;
+    caret-color: #000000 !important;
+  }
+
+  /* Hide Edge/IE built-in password reveal icon so only our single toggle button shows */
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear {
+    display: none !important;
+    width: 0;
+    height: 0;
+  }
+}
+
+@layer components {
+  /* Make all card and section containers across the project cleanly translucent so global branding & graphics shine through */
+  main .bg-white {
+    background-color: rgba(255, 255, 255, 0.58) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  main .bg-surface {
+    background-color: rgba(248, 250, 252, 0.45) !important;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.25s ease-out;
+  }
+
+  .animate-pop-in {
+    animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-cheer-paper {
+    animation-name: cheerFall;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cheerFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) rotate(0deg) scale(0.9);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(420px) rotate(320deg) scale(1.05);
+  }
+}
+
+/* Unlayered Dark Mode (Black Theme) rules so every container & logo reliably overrides utilities */
+html.dark,
+html.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.dark aside {
+  background-color: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html.dark header,
+html.dark footer,
+html.dark [class*="bg-white"],
+html.dark main [class*="bg-white"] {
+  background-color: rgba(12, 12, 14, 0.84) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+html.dark [class*="bg-surface"],
+html.dark main [class*="bg-surface"],
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-slate-100"] {
+  background-color: rgba(20, 20, 24, 0.82) !important;
+  color: #ffffff;
+}
+
+html.dark [class*="bg-primary-50"],
+html.dark [class*="bg-secondary-50"],
+html.dark [class*="bg-blue-50"],
+html.dark [class*="bg-indigo-50"],
+html.dark [class*="bg-sky-50"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"],
+html.dark [class*="bg-warning-50"] {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: #fde68a !important;
+}
+
+html.dark [class*="bg-emerald-50"],
+html.dark [class*="bg-success-50"],
+html.dark [class*="bg-teal-50"] {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark [class*="bg-red-50"] {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fecaca !important;
+}
+
+html.dark .text-primary,
+html.dark .text-ink,
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark label,
+html.dark strong {
+  color: #ffffff !important;
+}
+
+html.dark .text-ink-muted,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #e5e7eb !important;
+}
+
+html.dark .text-ink-subtle,
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #d1d5db !important;
+}
+
+html.dark .text-secondary,
+html.dark .text-teal-600,
+html.dark .text-teal-700 {
+  color: #7dd3fc !important;
+}
+
+html.dark .bg-primary {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-primary-700,
+html.dark .bg-secondary {
+  color: #ffffff !important;
+}
+
+html.dark .bg-warning,
+html.dark .bg-warning * {
+  color: #000000 !important;
+}
+
+html.dark [class*="border-slate-"],
+html.dark [class*="border-blue-"] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea,
+html.dark main input,
+html.dark main select,
+html.dark main textarea {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  caret-color: #ffffff !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+html.dark select option {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html.dark .fill-primary,
+html.dark .recharts-text,
+html.dark .recharts-cartesian-axis-tick-value,
+html.dark .recharts-legend-item-text {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.dark .fill-slate-400,
+html.dark .fill-slate-500 {
+  fill: #d1d5db !important;
+}
+
+html.dark svg circle[stroke="#E2E8F0"] {
+  stroke: rgba(255, 255, 255, 0.22) !important;
+}
+
+html.dark .brand-logo-box {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.dark img.brand-logo-img {
+  background-color: transparent !important;
+  filter: invert(1) grayscale(1) brightness(2.2) contrast(1.45) !important;
+  mix-blend-mode: screen !important;
+}
